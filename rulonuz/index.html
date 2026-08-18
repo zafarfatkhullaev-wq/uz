@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rulonchi oka — Rangli metall rulon</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@300;400;500;600&display=swap');
+
+  :root{
+    --bg:#0b0c0e;
+    --bg-panel:#131518;
+    --bg-panel-2:#17191d;
+    --line:#26282d;
+    --line-soft:#1d1f23;
+    --gold:#c6a15b;
+    --gold-soft:#8f7a4f;
+    --ivory:#ece7dc;
+    --steel:#8b8f96;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    min-height:100vh;
+    background-color:#07090d;
+    background-image:
+      radial-gradient(circle at 12% 10%, rgba(198,161,91,.14), transparent 18%),
+      radial-gradient(circle at 90% 18%, rgba(198,161,91,.09), transparent 24%),
+      linear-gradient(155deg, #0b1018 0%, #0b0c0e 46%, #050608 100%);
+    background-attachment:fixed;
+    background-size:cover;
+    color:var(--ivory);
+    font-family:'Jost', 'Segoe UI', Arial, sans-serif;
+    font-weight:300;
+    line-height:1.6;
+    position:relative;
+  }
+  body::before{
+    content:'';
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    opacity:.5;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.78  0 0 0 0 0.63  0 0 0 0 0.36  0 0 0 0.045 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode:overlay;
+    z-index:0;
+  }
+  .wrap{position:relative; z-index:1;}
+  .wrap{max-width:1000px; margin:0 auto; padding:0 28px;}
+  .serif{font-family:'Cormorant Garamond', Georgia, serif;}
+
+  /* BRAND */
+  .brand-bar{
+    display:flex; align-items:center; gap:14px;
+    padding-top:6px;
+  }
+  .logo-mark{
+    width:46px; height:46px; flex-shrink:0;
+  }
+  .brand-name{
+    font-family:'Cormorant Garamond', serif;
+    font-size:22px;
+    font-weight:600;
+    letter-spacing:.02em;
+    color:var(--ivory);
+    line-height:1;
+  }
+  .brand-name span{color:var(--gold);}
+  .brand-tagline{
+    font-family:'Jost';
+    font-size:10px;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--steel);
+    margin-top:4px;
+  }
+
+  /* HERO */
+  header.hero{
+    position:relative;
+    padding:90px 0 60px;
+    border-bottom:1px solid var(--line-soft);
+    overflow:hidden;
+  }
+  .hero-grid{display:flex; align-items:center; gap:56px; flex-wrap:wrap;}
+  .hero-text{flex:1; min-width:280px;}
+  .eyebrow{
+    font-family:'Jost', sans-serif;
+    letter-spacing:.32em;
+    text-transform:uppercase;
+    font-size:11px;
+    color:var(--gold);
+    margin-bottom:22px;
+    display:flex; align-items:center; gap:12px;
+  }
+  .eyebrow::before{content:''; width:28px; height:1px; background:var(--gold-soft);}
+  h1{
+    font-family:'Cormorant Garamond', Georgia, serif;
+    font-size:clamp(40px,6vw,64px);
+    font-weight:600;
+    letter-spacing:.01em;
+    line-height:1.06;
+    color:var(--ivory);
+  }
+  h1 em{
+    font-style:normal;
+    background:linear-gradient(120deg, #e7cd94, var(--gold) 45%, #a3854f);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  .hero-sub{
+    margin-top:22px;
+    color:var(--steel);
+    font-size:16px;
+    font-weight:300;
+    max-width:420px;
+  }
+  .coil-svg{width:250px; flex-shrink:0; filter:drop-shadow(0 10px 40px rgba(198,161,91,.12));}
+
+  /* SECTIONS */
+  section{padding:64px 0; border-bottom:1px solid var(--line-soft);}
+  .sec-head{display:flex; align-items:baseline; gap:16px; margin-bottom:36px;}
+  .sec-num{font-family:'Jost'; color:var(--gold-soft); font-size:12px; letter-spacing:.15em;}
+  h2{font-family:'Cormorant Garamond', serif; font-size:30px; font-weight:600; color:var(--ivory);}
+
+  /* PRICE CARDS */
+  .price-cards{display:flex; gap:22px; flex-wrap:wrap;}
+  .price-card{
+    flex:1; min-width:270px;
+    background:linear-gradient(160deg, var(--bg-panel-2), var(--bg-panel));
+    border:1px solid var(--line);
+    border-radius:2px;
+    padding:32px 30px;
+    position:relative;
+  }
+  .price-card::before{
+    content:''; position:absolute; top:0; left:0; width:100%; height:1px;
+    background:linear-gradient(90deg, transparent, var(--gold-soft), transparent);
+    opacity:.5;
+  }
+  .price-card h3{font-size:12px; color:var(--gold); font-weight:500; text-transform:uppercase; letter-spacing:.15em; margin-bottom:14px;}
+  .price-card .num{font-family:'Cormorant Garamond', serif; font-size:40px; font-weight:600; color:var(--ivory);}
+  .price-card .num small{font-family:'Jost'; font-size:13px; color:var(--steel); font-weight:300; letter-spacing:.02em;}
+  .price-card p{margin-top:12px; color:var(--steel); font-size:13px; font-weight:300; line-height:1.6;}
+
+  /* SWATCH GRID */
+  .swatch-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(195px,1fr));
+    gap:16px;
+  }
+  .swatch{
+    background:var(--bg-panel-2);
+    border:1px solid var(--line);
+    border-radius:2px;
+    overflow:hidden;
+    transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+  }
+  .swatch:hover{
+    transform:translateY(-4px);
+    border-color:var(--gold-soft);
+    box-shadow:0 14px 30px rgba(0,0,0,.35);
+  }
+  .swatch-color{height:76px; border-bottom:1px solid var(--line); position:relative;}
+  .swatch-color::after{
+    content:''; position:absolute; inset:0;
+    background:linear-gradient(160deg, rgba(255,255,255,.10), transparent 55%);
+  }
+  .swatch-info{padding:14px 16px;}
+  .swatch-code{font-family:'Jost'; font-size:12px; letter-spacing:.06em; color:var(--gold);}
+  .swatch-name{font-family:'Cormorant Garamond', serif; font-size:17px; font-weight:600; margin-top:3px; color:var(--ivory);}
+  .badge{
+    display:inline-block; margin-top:10px;
+    font-family:'Jost'; font-size:9px; letter-spacing:.1em; text-transform:uppercase;
+    padding:3px 8px; border-radius:1px;
+    background:rgba(198,161,91,.1); color:var(--gold); border:1px solid rgba(198,161,91,.25);
+  }
+
+  .price-tag{
+    display:block; margin-top:9px;
+    font-family:'Jost'; font-size:11px; letter-spacing:.03em;
+    color:var(--gold); font-weight:500;
+  }
+  .price-tag small{color:var(--steel); font-weight:300; font-size:10px;}
+
+  /* CONTACT */
+  footer{padding:60px 0 70px;}
+  .contact-box{
+    background:linear-gradient(160deg, var(--bg-panel-2), var(--bg-panel));
+    border:1px solid var(--line);
+    border-radius:2px;
+    padding:44px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:24px;
+    position:relative;
+  }
+  .contact-box::before{
+    content:''; position:absolute; top:0; left:0; width:100%; height:1px;
+    background:linear-gradient(90deg, transparent, var(--gold-soft), transparent);
+    opacity:.5;
+  }
+  .contact-box h3{font-family:'Cormorant Garamond', serif; font-size:24px; font-weight:600; margin-bottom:8px; color:var(--ivory);}
+  .contact-box p{color:var(--steel); font-size:13px; font-weight:300;}
+  .contact-links{display:flex; gap:14px; flex-wrap:wrap;}
+  .contact-links a{
+    display:inline-flex; align-items:center; gap:9px;
+    padding:13px 22px;
+    border-radius:1px;
+    text-decoration:none;
+    font-family:'Jost'; font-size:13px; letter-spacing:.03em; font-weight:500;
+    transition:opacity .2s ease, border-color .2s ease;
+  }
+  .tel-link{background:linear-gradient(120deg,#0d225f,var(--gold) 60%,#cea14f); color:#c19416;}
+  .tel-link:hover{opacity:.88;}
+  .tg-link{border:1px solid var(--line); color:var(--ivory);}
+  .tg-link:hover{border-color:var(--gold-soft);}
+
+  @media(max-width:600px){
+    .hero-grid{flex-direction:column-reverse;}
+    .coil-svg{width:170px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="brand-bar">
+      <svg class="logo-mark" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="30" cy="30" r="28" fill="none" stroke="#c6a15b" stroke-width="1.2"/>
+        <circle cx="30" cy="30" r="21" fill="none" stroke="#8f8f8f" stroke-width="1"/>
+        <text x="30" y="37" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="20" font-weight="600" fill="#c6a15b">RO</text>
+      </svg>
+      <div>
+        <div class="brand-name">Rulonchi <span>oka</span></div>
+        <div class="brand-tagline">Metall rulon &middot; RAL kolleksiya</div>
+      </div>
+    </div>
+    <div class="hero-grid">
+      <div class="hero-text">
+        <div class="eyebrow">Metall rulon &middot; polimer qoplama</div>
+        <h1>Rangli <em>metall<br>rulon</em></h1>
+        <p class="hero-sub">RAL standarti bo'yicha o'nta rangda, ombordan yetkazib berish bilan. Narx rang va qalinlikka qarab belgilanadi.</p>
+      </div>
+      <svg class="coil-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="100" cy="100" r="92" fill="none" stroke="#26282d" stroke-width="1"/>
+        <circle cx="100" cy="100" r="78" fill="none" stroke="#5E2129" stroke-width="8"/>
+        <circle cx="100" cy="100" r="66" fill="none" stroke="#114232" stroke-width="8"/>
+        <circle cx="100" cy="100" r="54" fill="none" stroke="#1E2460" stroke-width="8"/>
+        <circle cx="100" cy="100" r="42" fill="none" stroke="#45322E" stroke-width="8"/>
+        <circle cx="100" cy="100" r="30" fill="none" stroke="#8f8f8f" stroke-width="8"/>
+        <circle cx="100" cy="100" r="18" fill="#0b0c0e" stroke="#c6a15b" stroke-width="1.5"/>
+      </svg>
+    </div>
+  </header>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">01 &mdash; NARXLAR</span><h2>Narxlar</h2></div>
+    <div class="price-cards">
+      <div class="price-card">
+        <h3>1-tur &middot; Standart qoplama</h3>
+        <div class="num">13&ndash;18 <small>mln so'm / tonna</small></div>
+        <p>O'nta rangning barchasi mavjud &middot; rang va qalinligiga qarab narx o'zgaradi</p>
+      </div>
+      <div class="price-card">
+        <h3>2-tur &middot; Ekonom qoplama</h3>
+        <div class="num">10&ndash;14 <small>mln so'm / tonna</small></div>
+        <p>Oltita tanlangan rangda &middot; shokolad, olcha, yashil, oq, kulrang, ko'k</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">02 &mdash; KOLLEKSIYA</span><h2>RAL ranglar &middot; 1-tur</h2></div>
+    <div class="swatch-grid">
+      <div class="swatch"><div class="swatch-color" style="background:#5E2129"></div><div class="swatch-info"><div class="swatch-code">RAL 3005</div><div class="swatch-name">Olcha</div><span class="price-tag">13&ndash;18 mln <small>/ tonna</small></span></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#7E292C"></div><div class="swatch-info"><div class="swatch-code">RAL 3011</div><div class="swatch-name">Qizil-jigarrang</div><span class="price-tag">13&ndash;18 mln <small>/ tonna</small></span></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#1E2460"></div><div class="swatch-info"><div class="swatch-code">RAL 5005</div><div class="swatch-name">To'q ko'k</div><span class="price-tag">13&ndash;18 mln <small>/ tonna</small></span></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#114232"></div><div class="swatch-info"><div class="swatch-code">RAL 6005</div><div class="swatch-name">To'q yashil</div><span class="price-tag">13&ndash;18 mln <small>/ tonna</small></span></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#969992"></div><div class="swatch-info"><div class="swatch-code">RAL 7004</div><div class="swatch-name">Kulrang</div><span class="price-tag">13&ndash;18 mln <small>/ tonna</small></span></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#8E402A"></div><div class="swatch-info"><div class="swatch-code">RAL 8004</div><div class="swatch-name">Terrakota</div><span class="price-tag">13&ndash;18 mln <small>/ tonna</small></span></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#45322E"></div><div class="swatch-info"><div class="swatch-code">RAL 8017</div><div class="swatch-name">Shokolad jigarrang</div><span class="price-tag">13&ndash;18 mln <small>/ tonna</small></span></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#E7EBDA"></div><div class="swatch-info"><div class="swatch-code">RAL 9002</div><div class="swatch-name">Oqartirilgan kulrang</div><span class="price-tag">13&ndash;18 mln <small>/ tonna</small></span></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#F4F4F4"></div><div class="swatch-info"><div class="swatch-code">RAL 9003</div><div class="swatch-name">Oqartirilgan oq</div><span class="price-tag">13&ndash;18 mln <small>/ tonna</small></span></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#A5A5A5"></div><div class="swatch-info"><div class="swatch-code">RAL 9006</div><div class="swatch-name">Kumushrang</div><span class="price-tag">13&ndash;18 mln <small>/ tonna</small></span></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">03 &mdash; EKONOM</span><h2>RAL ranglar &middot; 2-tur</h2></div>
+    <div class="swatch-grid">
+      <div class="swatch"><div class="swatch-color" style="background:#45322E"></div><div class="swatch-info"><div class="swatch-code">RAL 8017</div><div class="swatch-name">Shokolad jigarrang</div><span class="price-tag">10&ndash;14 mln <small>/ tonna</small></span><span class="badge">Ekonom</span></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#5E2129"></div><div class="swatch-info"><div class="swatch-code">RAL 3005</div><div class="swatch-name">Olcha</div><span class="price-tag">10&ndash;14 mln <small>/ tonna</small></span><span class="badge">Ekonom</span></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#114232"></div><div class="swatch-info"><div class="swatch-code">RAL 6005</div><div class="swatch-name">To'q yashil</div><span class="price-tag">10&ndash;14 mln <small>/ tonna</small></span><span class="badge">Ekonom</span></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#F4F4F4"></div><div class="swatch-info"><div class="swatch-code">RAL 9003</div><div class="swatch-name">Oq</div><span class="price-tag">10&ndash;14 mln <small>/ tonna</small></span><span class="badge">Ekonom</span></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#969992"></div><div class="swatch-info"><div class="swatch-code">RAL 7004</div><div class="swatch-name">Kulrang</div><span class="price-tag">10&ndash;14 mln <small>/ tonna</small></span><span class="badge">Ekonom</span></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#1E2460"></div><div class="swatch-info"><div class="swatch-code">RAL 5005</div><div class="swatch-name">Ko'k</div><span class="price-tag">10&ndash;14 mln <small>/ tonna</small></span><span class="badge">Ekonom</span></div></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="contact-box">
+      <div>
+        <h3>Buyurtma va narxlarni aniqlashtirish</h3>
+        <p>Qo'ng'iroq qiling yoki Telegram orqali yozing</p>
+      </div>
+      <div class="contact-links">
+        <a class="tel-link" href="tel:+998940871230">Qo'ng'iroq &nbsp; +998 94 087 12 30</a>
+        <a class="tg-link" href="https://t.me/zafarboxodirovic" target="_blank">Telegram &nbsp; @zafarboxodirovic</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+</body>
+</html>
